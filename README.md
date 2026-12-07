@@ -1,6 +1,6 @@
 # NFL Statistics Tracker
 
-**Live site:** To be added after Render deployment.
+(https://nfl-statistics-tracker.onrender.com/)
 
 **Built by:** Enrique Granados, CIS 4720
 
