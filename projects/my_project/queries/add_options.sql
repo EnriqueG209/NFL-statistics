@@ -9,3 +9,9 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+-- Provides team names for the Add Player dropdown
+SELECT
+    team_id,
+    team_name
+FROM teams
+ORDER BY team_name;

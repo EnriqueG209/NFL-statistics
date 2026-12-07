@@ -2,28 +2,28 @@
 # the guide (docs/04-write-your-sql.md). Change only the text inside the
 # quotes. projects/library_example/settings.py shows every one filled in.
 
-SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "One sentence about what this site keeps track of."
-ICON = "database"                            # any icon name from icons.getbootstrap.com
+SITE_NAME = "NFL Statistics Tracker"            # the name at the top of every page
+TAGLINE = "Explore NFL players, teams, and season statistics."
+ICON = "trophy"                            # any icon name from icons.getbootstrap.com
 
-YOUR_NAME = "Your Name"
+YOUR_NAME = "Enrique Granados"
 COURSE = "CIS 4720"                          # or CIS 2020
 GITHUB_URL = ""                              # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
-ITEM = "item"
-ITEMS = "items"
+ITEM = "player"
+ITEMS = "players"
 
 BROWSE_TITLE = "All items"
 BROWSE_INTRO = "Every item, in order. Click one to see its details."
 
-DETAIL_RELATED_TITLE = "Related rows"
+DETAIL_RELATED_TITLE = "Season Statistics"
 DETAIL_RELATED_EMPTY = "Nothing related to this one yet."
 
 SEARCH_HINT = "Search by name"
 
-REPORT_TITLE = "Summary"
-REPORT_INTRO = "One sentence about what this report counts or averages."
+REPORT_TITLE = "2025 Team Statistics Report"
+REPORT_INTRO = "Compare simulated offensive statistics for recorded players by current team."
 
 ADD_TITLE = "Add an item"
 
@@ -43,4 +43,24 @@ ADD_TITLE = "Add an item"
 #        "options": "queries/add_options.sql", "required": True},
 #       {"name": "pages", "label": "Pages", "type": "number"},
 #   ]
-ADD_FORM = []
+ADD_FORM = [
+    {"name": "first_name", "label": "First Name",
+     "type": "text", "required": True},
+
+    {"name": "last_name", "label": "Last Name",
+     "type": "text", "required": True},
+
+    {"name": "position", "label": "Position",
+     "type": "text", "required": True},
+
+    {"name": "jersey_number", "label": "Jersey Number",
+     "type": "number", "required": True},
+
+    {"name": "birth_date", "label": "Birth Date",
+     "type": "date", "required": True},
+
+    {"name": "team_id", "label": "Team",
+     "type": "select",
+     "options": "queries/add_options.sql",
+     "required": True},
+]

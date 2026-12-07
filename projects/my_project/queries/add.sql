@@ -7,3 +7,10 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+-- Inserts a new player using values submitted in the form
+INSERT INTO players
+(first_name, last_name, position,
+ jersey_number, birth_date, team_id)
+VALUES
+(:first_name, :last_name, :position,
+ :jersey_number, :birth_date, :team_id);

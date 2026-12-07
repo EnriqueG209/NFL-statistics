@@ -10,3 +10,18 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+-- Searches players by name, team, or position
+SELECT
+    p.player_id AS id,
+    p.first_name || ' ' || p.last_name AS "Player",
+    t.team_name AS "Team",
+    p.position AS "Position",
+    p.jersey_number AS "Jersey Number",
+    t.conference AS "Conference"
+FROM players p
+JOIN teams t ON p.team_id = t.team_id
+WHERE (p.first_name || ' ' || p.last_name)
+          LIKE '%' || :term || '%'
+   OR t.team_name LIKE '%' || :term || '%'
+   OR p.position LIKE '%' || :term || '%'
+ORDER BY p.last_name, p.first_name;

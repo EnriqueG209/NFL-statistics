@@ -7,3 +7,13 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 
+-- Displays the player directory using the saved view
+SELECT
+    player_id AS id,
+    player_name AS "Player",
+    team_name AS "Team",
+    position AS "Position",
+    jersey_number AS "Jersey Number",
+    conference AS "Conference"
+FROM player_directory
+ORDER BY player_name;

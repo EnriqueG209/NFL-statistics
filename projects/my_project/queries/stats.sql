@@ -8,3 +8,10 @@
    The library version: projects/library_example/queries/stats.sql
    Write your SQL below this comment. */
 
+-- Displays summary statistics on the home page
+SELECT
+    (SELECT COUNT(*) FROM teams) AS "NFL Teams",
+    (SELECT COUNT(*) FROM players) AS "Players",
+    (SELECT COUNT(*) FROM player_stats) AS "Season Records",
+    (SELECT SUM(rushing_touchdowns + receiving_touchdowns)
+     FROM player_stats) AS "Touchdowns Scored";

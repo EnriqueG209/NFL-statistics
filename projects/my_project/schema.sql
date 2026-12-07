@@ -22,3 +22,70 @@
    Write your CREATE TABLE statements below this line.
    ========================================================================== */
 
+-- Stores NFL teams and their conference and division information
+CREATE TABLE teams (
+    team_id INTEGER PRIMARY KEY,
+    team_name TEXT NOT NULL UNIQUE,
+    city TEXT NOT NULL,
+    conference TEXT NOT NULL
+        CHECK (conference IN ('AFC', 'NFC')),
+    division TEXT NOT NULL
+        CHECK (division IN ('North', 'South', 'East', 'West'))
+);
+
+-- Stores player information and connects each player to a team
+CREATE TABLE players (
+    player_id INTEGER PRIMARY KEY,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    position TEXT NOT NULL,
+    jersey_number INTEGER NOT NULL,
+    birth_date TEXT NOT NULL,
+    team_id INTEGER NOT NULL,
+    FOREIGN KEY (team_id) REFERENCES teams(team_id)
+);
+
+-- Stores individual player statistics for each NFL season
+CREATE TABLE player_stats (
+    stat_id INTEGER PRIMARY KEY,
+    player_id INTEGER NOT NULL,
+    season INTEGER NOT NULL,
+    games_played INTEGER NOT NULL CHECK (games_played >= 0),
+    passing_yards INTEGER NOT NULL DEFAULT 0,
+    rushing_yards INTEGER NOT NULL DEFAULT 0,
+    receiving_yards INTEGER NOT NULL DEFAULT 0,
+    passing_touchdowns INTEGER NOT NULL DEFAULT 0
+        CHECK (passing_touchdowns >= 0),
+    rushing_touchdowns INTEGER NOT NULL DEFAULT 0
+        CHECK (rushing_touchdowns >= 0),
+    receiving_touchdowns INTEGER NOT NULL DEFAULT 0
+        CHECK (receiving_touchdowns >= 0),
+    interceptions_thrown INTEGER NOT NULL DEFAULT 0
+        CHECK (interceptions_thrown >= 0),
+    FOREIGN KEY (player_id) REFERENCES players(player_id),
+    UNIQUE (player_id, season)
+);
+
+-- Creates a reusable view combining players and their teams
+CREATE VIEW player_directory AS
+SELECT
+    p.player_id,
+    p.first_name || ' ' || p.last_name AS player_name,
+    t.team_name,
+    p.position,
+    p.jersey_number,
+    t.conference
+FROM players p
+JOIN teams t ON p.team_id = t.team_id;
+
+-- Prevents new players from having invalid jersey numbers
+CREATE TRIGGER validate_jersey_number
+BEFORE INSERT ON players
+FOR EACH ROW
+WHEN NEW.jersey_number NOT BETWEEN 0 AND 99
+     OR typeof(NEW.jersey_number) != 'integer'
+BEGIN
+    -- Rejects the insert and displays an error message
+    SELECT RAISE(ABORT,
+        'Jersey number must be a whole number between 0 and 99');
+END;
